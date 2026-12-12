@@ -10,6 +10,7 @@
   --color-accent: #c9a96e;
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'Jost', sans-serif;
+  --nav-height: 4.5rem;
 }
 
 /* =====================================================
@@ -31,6 +32,127 @@ body {
   color: var(--color-text);
   min-height: 100vh;
   overflow-x: hidden;
+  padding-top: var(--nav-height);
+}
+
+/* =====================================================
+   NAV BAR
+   ===================================================== */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid var(--color-card-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+/* Dropdown built on <details>/<summary> — no JS needed */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown summary.nav-link {
+  list-style: none;
+}
+
+.nav-dropdown summary.nav-link::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown[open] summary.nav-link {
+  color: var(--color-accent);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  min-width: 220px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.5rem;
+  background: rgba(20, 20, 20, 0.9);
+  border: 1px solid var(--color-card-border);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown-menu a:hover {
+  background: var(--color-card-hover);
+  color: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .nav-inner {
+    padding: 0 1rem;
+  }
+  .nav-links {
+    gap: 1.25rem;
+  }
+  .nav-brand {
+    font-size: 1rem;
+  }
 }
 
 /* =====================================================
@@ -59,7 +181,7 @@ body {
    MAIN LAYOUT
    ===================================================== */
 .content {
-  min-height: 100vh;
+  min-height: calc(100vh - var(--nav-height));
   display: flex;
   flex-direction: column;
   align-items: center;
